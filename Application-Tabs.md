@@ -1,4 +1,4 @@
-    ```<!-- Application Tabs  -->
+    ```
 <section>
    <ul class="nav nav-pills">
       <li> <a href ng-click="tab = 1">Description</a> </li>
