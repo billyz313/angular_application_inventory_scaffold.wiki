@@ -2,4 +2,6 @@ Here are some of the code snippets you will need to complete the tutorial.  I wi
 
 [Application Array](https://github.com/billyz313/angular_application_inventory_scaffold/wiki/Application-Array)
 
+[Application Tabs](https://github.com/billyz313/angular_application_inventory_scaffold/wiki/Application-Tabs)
+
 [Application Array with Review](https://github.com/billyz313/angular_application_inventory_scaffold/wiki/Application-Array-with-Reviews)
