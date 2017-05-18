@@ -1,0 +1,203 @@
+```html
+<!doctype html>
+<html class="no-js" lang="en" ng-app="prototypeApps">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERVIR Prototype Portal | Welcome</title>
+    <link data-require="bootstrap-css" data-semver="3.1.1" rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/foundation.min.css">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/foundicons/3.0.0/foundation-icons.css' rel='stylesheet' type='text/css'>
+    <SCRIPT LANGUAGE=JAVASCRIPT>
+<!--
+if (top.frames.length!=0)
+  top.location=self.document.location;
+// -->
+    </SCRIPT>
+    <script src="js/jquery-2.1.4.min.js"></script>
+    <script src="js/foundation.js"></script>
+    <script data-require="angular.js@1.2.x" src="https://code.angularjs.org/1.2.15/angular.js" data-semver="1.2.15"></script>
+    <script src="app.js"></script>
+    <script>
+        $(document).foundation();
+    </script>
+
+    <style>
+        blockquote {
+            border-left: none;
+        }
+
+        .ng-invalid.ng-dirty {
+            border-color: #FA787E;
+        }
+
+        .ng-valid.ng-dirty {
+            border-color: #78FA89;
+        }
+    </style>
+</head>
+<body ng-controller="prototypeController as prototype">
+    <div class="top-bar" id="prototypeMenu">
+        <div class="top-bar-left">
+            <ul class="menu" data-responsive-menu="accordion">
+                <li class="menu-text">SERVIR Prototype Portal</li>
+            </ul>
+        </div>
+        <div class="top-bar-right">
+            <ul class="menu"></ul>
+        </div>
+    </div>
+
+    <br>
+    <div class="row">
+        <div class="medium-5 large-4 columns">
+            <img src="images/Servir_Logo.png" alt="SERVIR">
+        </div>
+        <div class="medium-7 large-6 columns">
+            <h1>SERVIR Prototype Portal</h1>
+            <p class="subheader">
+                Thank you for finding the SERVIR Prototype Portal.  This is where you can view some of the prototypes that the software engineers from SERVIR are producing.
+                These prototypes are still in development and are not release ready. Please feel free to check them out and provide any feedback.
+            </p>
+        </div>
+    </div>
+    <div class="row column">
+        <hr>
+    </div>
+    <div class="row column">
+        <p class="lead">Latest prototypes</p>
+    </div>
+    <div class="row small-up-1 medium-up-2 large-up-3">
+        <!--  Application Container  -->
+        <div class="column" ng-repeat="application in prototype.applications">
+            <div class="callout">
+                <!-- $index Practice:  -->
+                <p>
+                    <a href="{{application.href}}">{{application.name }}</a><em class="pull-right"></em>
+                </p>
+
+                <!-- Image Gallery  -->
+                <div>
+                    <div class="img-wrap">
+                        <a href="{{application.href}}"> <img src="{{application.images[0]}}" class="img-thumbnail center-block" /></a>
+                    </div>
+                </div>
+                <!-- Application Tabs  -->
+                <section ng-controller="PanelController as panel">
+                    <ul class="nav nav-pills">
+                        <li ng-class="{ active: panel.isSelected(1)}"> <a href ng-click="panel.selectTab(1)">Description</a> </li>
+                        <li ng-class="{ active: panel.isSelected(2)}"> <a href ng-click="panel.selectTab(2)">Specifications</a> </li>
+                        <li ng-class="{ active: panel.isSelected(3)}"> <a href ng-click="panel.selectTab(3)">Reviews</a> </li>
+                    </ul>
+                    <div class="panel" ng-show="panel.isSelected(1)">
+                        <h4>Description</h4>
+                        <blockquote>{{application.description}}</blockquote>
+                    </div>
+                    <div class="panel" ng-show="panel.isSelected(2)">
+                        <h4>Specs</h4>
+                        <ul class="list-unstyled">
+                            <li>
+                                <strong>Environment</strong> : {{application.environment}}
+                            </li>
+                            <li>
+                                <strong>Language</strong> : {{application.language}}
+                            </li>
+                            <li>
+                                <strong>Status</strong> : {{application.status}}
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="panel" ng-show="panel.isSelected(3)">
+                        <h4>Reviews</h4>
+                        <ul>
+                            <li ng-repeat="review in application.reviews" style="list-style-type: none;">
+                                <blockquote>
+                                    <strong>{{review.stars}} Stars</strong>
+                                    {{review.body}}
+                                    <cite class="clearfix">—{{review.author}}  on {{review.createdOn | date}}</cite>
+                                </blockquote>
+                            </li>
+                        </ul>
+                        <!--  Review Form -->
+                        <form name="reviewForm" role="form" ng-controller="ReviewController as reviews" ng-submit="reviewForm.$valid && reviews.addReview(application)" novalidate>
+                            <!--  Live Preview -->
+                            <blockquote ng-show="reviews.review.stars">
+                                <strong>{{reviews.review.stars}} Stars</strong>
+                                {{reviews.review.body}}
+                                <cite class="clearfix">—{{reviews.review.author}}</cite>
+                            </blockquote>
+                            <!--  Review Form -->
+                            <h4>Submit a Review</h4>
+                            <fieldset class="form-group">
+                                <select ng-model="reviews.review.stars" class="form-control" ng-options="stars for stars in [5,4,3,2,1]" title="Stars" required>
+                                    <option value="">Rate the Prototype</option>
+                                </select>
+                            </fieldset>
+                            <fieldset class="form-group">
+                                <textarea ng-model="reviews.review.body" class="form-control" placeholder="Write a short review of the application..." title="Review" required></textarea>
+                            </fieldset>
+                            <fieldset class="form-group">
+                                <input ng-model="reviews.review.author" type="email" class="form-control" placeholder="name@email.com" title="Email" required />
+                            </fieldset>
+                            <fieldset class="form-group">
+                                <input type="submit" class="btn btn-primary pull-right" value="Submit Review" ng-disabled="reviewForm.$invalid || !reviewForm.$dirty" />
+                            </fieldset>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <div class="row column">
+
+    </div>
+    <footer>
+        <div class="row expanded callout secondary">
+            <div class="small-6 large-3 columns">
+                <p class="lead">HUB Activities</p>
+                <ul class="menu vertical">
+                    <li><a href="https://www.servirglobal.net/Global/Activity-Mapper?hub=mesoamerica">Mesoamerica</a></li>
+                    <li><a href="https://www.servirglobal.net/Global/Activity-Mapper?hub=africa">Eastern &amp; Southern Africa</a></li>
+                    <li><a href="https://www.servirglobal.net/Global/Activity-Mapper?hub=himalaya">Himalaya</a></li>
+                    <li><a href="https://www.servirglobal.net/Global/Activity-Mapper?hub=mekong">Mekong</a></li>
+                </ul>
+            </div>
+            <div class="small-6 large-3 columns">
+                <p class="lead ">Our Work</p>
+                <ul class="menu vertical">
+                    <li><a href="http://catalogue.servirglobal.net/">Product Catalog</a></li>
+                    <li><a href="https://www.servirglobal.net/Global/Maps-Data/Data-Catalog">Data Catalog</a></li>
+                    <li><a href="https://www.servirglobal.net/Global/Maps-Data/Interactive-Mapper">Geoportal</a></li>
+                    <li><a href="https://www.servirglobal.net/data-maps/iserv/">ISERV Imagery</a></li>
+                </ul>
+            </div>
+            <div class="small-6 large-3 columns">
+                <p class="lead">About SERVIR</p>
+                <ul class="menu vertical">
+                    <li><a href="https://www.servirglobal.net/about-servir">About SERVIR</a></li>
+                    <li><a href="https://www.servirglobal.net/Servir-ast">SERVIR APPLIED SCIENCES TEAM</a></li>
+                    <li><a href="https://www.servirglobal.net/about-servir#team">Our Team</a></li>
+                </ul>
+            </div>
+            <div class="small-6 large-3 columns">
+                <p class="lead">Connect with us</p>
+                <ul class="menu vertical">
+                    <li><a href="https://www.facebook.com/servirglobal"><i class="fi-social-facebook"></i>Facebook</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=SRSo93DP-dg"><i class="fi-social-youtube"></i>Youtube</a></li>
+                    <li><a href="https://twitter.com/SERVIRGlobal"><i class="fi-social-twitter"></i>Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="medium-6 columns">
+                <ul class="menu">
+                    <li><a href="https://www.servirglobal.net/Privacy-Terms-of-Use">Privacy and Terms of use</a></li>
+                </ul>
+            </div>
+            <div class="medium-6 columns">
+                <ul class="menu float-right"></ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
